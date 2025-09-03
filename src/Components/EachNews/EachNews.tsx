@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
+// import Image from "next/image"
 
 type Article = {
   _id?: string
@@ -104,13 +104,11 @@ export default function NewsDetail({
             <article className="bg-white/5 backdrop-blur-lg rounded-3xl overflow-hidden border border-white/10">
               {/* Hero Image */}
               {article.urlToImage && (
-                <div className="relative h-80 overflow-hidden">
-                  <Image
+                <div className="relative h-110 overflow-hidden">
+                  <img
                     src={article.urlToImage}
                     alt={article.title}
-                    fill
                     className="object-cover"
-                    priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 </div>
@@ -167,12 +165,11 @@ export default function NewsDetail({
                   >
                     <div className="flex space-x-3">
                       {relatedArticle.urlToImage && (
-                        <div className="relative w-16 h-16 flex-shrink-0">
-                          <Image
+                        <div className="relative w-14 h-18 flex-shrink-0">
+                          <img
                             src={relatedArticle.urlToImage}
                             alt={relatedArticle.title}
-                            fill
-                            className="object-cover rounded-xl"
+                            className="object-fill rounded-xl"
                           />
                         </div>
                       )}
