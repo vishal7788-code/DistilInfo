@@ -1,18 +1,9 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/Components/Common/Navbar";
+import Footer from "@/Components/Common/Footer";
 import { NewsProvider } from "@/Context/NewsContext";
-import { CategoryProvider } from "@/Context/CategoryContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,10 +16,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        {/* Wrap with both providers */}
-        <NewsProvider>
-          <CategoryProvider>{children}</CategoryProvider>
-        </NewsProvider>
+    
+        <div>
+   <div className="min-h-screen w-full relative bg-black">
+    {/* Ocean Abyss Background with Top Glow */}
+    <div
+      className="fixed inset-0 z-0"
+      style={{
+        background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(6, 182, 212, 0.25), transparent 70%), #000000",
+      }}
+    />
+  <Navbar/>
+   <NewsProvider>
+      {children}
+      </NewsProvider>
+      <Footer/>
+  </div>
+        
+        </div>
       </body>
     </html>
   );
